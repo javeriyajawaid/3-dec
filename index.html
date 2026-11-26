@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alberto Watch Company | Luxury Timepieces</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Italiana&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<style>
+  .awc-header-inner {
+    position: relative;
+  }
+
+  .awc-nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid rgba(198, 164, 92, 0.55);
+    color: inherit;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .awc-nav-toggle:hover {
+    border-color: #C6A45C;
+  }
+
+  @media (min-width: 768px) {
+    .awc-nav-toggle {
+      display: none !important;
+    }
+
+    .awc-nav {
+      display: flex !important;
+      align-items: center;
+    }
+
+    .awc-nav ul {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .awc-nav-toggle {
+      display: inline-flex;
+    }
+
+    .awc-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 1050;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E4DFD3;
+      box-shadow: 0 10px 24px rgba(37, 37, 37, 0.08);
+      padding: 0.5rem 1rem;
+    }
+
+    .awc-nav.show {
+      display: block;
+    }
+
+    .awc-nav ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .awc-nav ul li a {
+      display: block;
+      padding: 0.55rem 0.25rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="awc-header">
+  <div class="awc-header-inner">
+    <a class="awc-brand" href="index.html" aria-label="Alberto Watch Company – Home">
+      <span class="awc-logo">AC</span>
+      <span class="awc-word">ALBERTO</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="awc-nav" id="awcNav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" data-page="home">Home</a></li>
+        <li><a href="product.html" data-page="products">Products</a></li>
+        <li><a href="technology.html" data-page="technology">Technology</a></li>
+        <li><a href="store.html" data-page="store">Store</a></li>
+        <li><a href="support.html" data-page="support">Support</a></li>
+        <li><a href="about.html" data-page="about">About</a></li>
+        <li><a href="contact.html" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="awc-tools">
+      <span class="awc-visitor" title="Visitors"><i class="bi bi-eye"></i><span id="visitorCount">0</span></span>
+      <button class="awc-icon" id="userBtn" type="button" aria-label="Sign in or create account"><i class="bi bi-person"></i></button>
+      <button class="awc-icon" id="cartBtn" type="button" aria-label="Open shopping bag"><i class="bi bi-bag"></i><b class="awc-badge" id="cartCount">0</b></button>
+      <button
+        class="awc-nav-toggle d-md-none"
+        id="awcNavToggle"
+        type="button"
+        aria-controls="awcNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <i class="bi bi-list" id="awcNavToggleIcon"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="awc-marquee" aria-hidden="true"><div class="awc-marquee-track" id="marqueeTrack"></div></div>
+</header>
+
+<!-- ============ HERO SLIDER ============ -->
+<section class="hero" id="hero">
+
+  <div class="hero-slide s1 active">
+    <div class="hero-text">
+      <h1>Timeless Elegance</h1>
+      <p>Discover watches that define sophistication and timeless beauty.</p>
+      <a href="product.html" class="btn-gold">Shop Collection</a>
+    </div>
+    <div class="hero-img"><img src="images/slide1.png" alt="Alberto luxury watch"></div>
+  </div>
+
+  <div class="hero-slide s2">
+    <div class="hero-text">
+      <h1>Luxury in Every Detail</h1>
+      <p>Experience exceptional craftsmanship and premium watch collections.</p>
+      <a href="product.html" class="btn-gold">Explore Collection</a>
+    </div>
+    <div class="hero-img"><img src="images/slide3.jpg" alt="Alberto luxury watch"></div>
+  </div>
+
+  <div class="hero-slide s3">
+    <div class="hero-text">
+      <h1>Designed for Excellence</h1>
+      <p>Where precision engineering meets elegant design.</p>
+      <a href="product.html" class="btn-gold">Shop Collection</a>
+    </div>
+    <div class="hero-img"><img src="images/slide4.jpg" alt="Alberto luxury watch"></div>
+  </div>
+
+  <div class="hero-slide s4">
+    <div class="hero-text">
+      <h1>The Art of Fine Watchmaking</h1>
+      <p>Explore extraordinary timepieces created for every occasion.</p>
+      <a href="product.html" class="btn-gold">Explore Collection</a>
+    </div>
+    <div class="hero-img"><img src="images/slide5.jpg" alt="Alberto luxury watch"></div>
+  </div>
+
+  <div class="hero-slide s5">
+    <div class="hero-text">
+      <h1>Your Time. Your Style.</h1>
+      <p>Find the perfect watch that reflects your personality.</p>
+      <a href="product.html" class="btn-gold">Shop Collection</a>
+    </div>
+    <div class="hero-img"><img src="images/slide2.jpg" alt="Alberto luxury watch"></div>
+  </div>
+
+  <div class="dots">
+    <button class="dot active" data-i="0" aria-label="Slide 1"></button>
+    <button class="dot" data-i="1" aria-label="Slide 2"></button>
+    <button class="dot" data-i="2" aria-label="Slide 3"></button>
+    <button class="dot" data-i="3" aria-label="Slide 4"></button>
+    <button class="dot" data-i="4" aria-label="Slide 5"></button>
+  </div>
+</section>
+
+<!--  ============ BEST SELLERS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Best Sellers</h2><p>The pieces our customers choose most.</p></div>
+    <div class="row g-4">
+
+      <div class="col-6 col-lg-3"><article class="pcard">
+        <div class="pimg">
+          <span class="badge-tag">Best Seller</span>
+          <button class="wish" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <img src="images/bestseller1.jpg" alt="Alberto Classique">
+          <a href="product.html" class="quick">View details</a>
+        </div>
+        <div class="pbody">
+          <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>(128)</span></div>
+          <h5>Alberto Classique</h5>
+          <p>Rose-gold case, ivory dial</p>
+          <div class="prices"><span class="price">PKR 285,000</span><s>PKR 320,000</s></div>
+        </div>
+      </article></div>
+
+      <div class="col-6 col-lg-3"><article class="pcard">
+        <div class="pimg">
+          <span class="badge-tag">New</span>
+          <button class="wish" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <img src="images/bestseller2.jpg" alt="Alberto Marine">
+          <a href="product.html" class="quick">View details</a>
+        </div>
+        <div class="pbody">
+          <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>(86)</span></div>
+          <h5>Alberto Marine</h5>
+          <p>Steel, deep blue dial</p>
+          <div class="prices"><span class="price">PKR 340,000</span></div>
+        </div>
+      </article></div>
+
+      <div class="col-6 col-lg-3"><article class="pcard">
+        <div class="pimg">
+          <span class="badge-tag">Best Seller</span>
+          <button class="wish" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <img src="images/bestseller3.jpg" alt="Alberto Noir">
+          <a href="product.html" class="quick">View details</a>
+        </div>
+        <div class="pbody">
+          <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>(203)</span></div>
+          <h5>Alberto Noir</h5>
+          <p>Black dial, gold markers</p>
+          <div class="prices"><span class="price">PKR 395,000</span><s>PKR 430,000</s></div>
+        </div>
+      </article></div>
+
+      <div class="col-6 col-lg-3"><article class="pcard">
+        <div class="pimg">
+          <span class="badge-tag">Limited</span>
+          <button class="wish" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+          <img src="images/bestseller4.jpg" alt="Alberto Heritage">
+          <a href="product.html" class="quick">View details</a>
+        </div>
+        <div class="pbody">
+          <div class="rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>(64)</span></div>
+          <h5>Alberto Heritage</h5>
+          <p>Leather strap, silver case</p>
+          <div class="prices"><span class="price">PKR 260,000</span></div>
+        </div>
+      </article></div>
+
+    </div>
+    <div class="text-center mt-5"><a href="product.html" class="btn-gold">View all watches</a></div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="section video-sec">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <h2>Made by hand, worn for life</h2>
+        <p>Step inside our atelier and watch a movement come together, one component at a time.</p>
+        <a href="about.html" class="btn-line">Our story</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="video 1.mp4">
+            <source src="images/alberto.mp4" type="">
+            Your browser does not support video.
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUCCESS STORIES ============ -->
+<section class="section stories-sec">
+  <div class="container">
+    <div class="section-head"><h2>Success Stories</h2><p>What our customers say about their Alberto.</p></div>
+    <div class="row g-4 align-items-stretch">
+
+      <div class="col-md-4"><article class="story">
+        <span class="q-mark"><i class="bi bi-quote"></i></span>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="quote">I bought the Classique for my wedding day. Two years on it still keeps perfect time and gets compliments everywhere.</p>
+        <div class="bought"><i class="bi bi-watch"></i> Alberto Classique</div>
+        <div class="author">
+          <span class="avatar">AK</span>
+          <div><strong>Ahmed Khan</strong><small>Karachi</small></div>
+          <span class="verified"><i class="bi bi-patch-check-fill"></i> Verified buyer</span>
+        </div>
+      </article></div>
+
+      <div class="col-md-4"><article class="story featured">
+        <span class="q-mark"><i class="bi bi-quote"></i></span>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="quote">The service team replaced my strap in one visit and polished the case for free. That kind of care is rare.</p>
+        <div class="bought"><i class="bi bi-watch"></i> Alberto Noir</div>
+        <div class="author">
+          <span class="avatar">SA</span>
+          <div><strong>Sara Ali</strong><small>Lahore</small></div>
+          <span class="verified"><i class="bi bi-patch-check-fill"></i> Verified buyer</span>
+        </div>
+      </article></div>
+
+      <div class="col-md-4"><article class="story">
+        <span class="q-mark"><i class="bi bi-quote"></i></span>
+        <div class="stars" aria-label="5 out of 5 stars">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <p class="quote">I wanted a gift my father would wear every day. The Heritage was exactly right, and the box and papers were beautiful.</p>
+        <div class="bought"><i class="bi bi-watch"></i> Alberto Heritage</div>
+        <div class="author">
+          <span class="avatar">UR</span>
+          <div><strong>Usman Raza</strong><small>Islamabad</small></div>
+          <span class="verified"><i class="bi bi-patch-check-fill"></i> Verified buyer</span>
+        </div>
+      </article></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a href="index.html" class="brand mb-3"><span class="monogram">AC</span><span class="brand-name">Alberto<small>WATCH COMPANY</small></span></a>
+        <p>Alberto Watch Company creates refined timepieces that pair classical craftsmanship with modern design, made to be worn and passed on.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Quick Links</h6>
+        <ul class="flinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="product.html">Products</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="store.html">Store Locator</a></li>
+          <li><a href="price.html">Price List</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Contact</h6>
+        <ul class="fcontact list-unstyled p-0">
+          <li><i class="bi bi-envelope"></i>info@albertowatch.com</li>
+          <li><i class="bi bi-telephone"></i>+92 300 0000000</li>
+          <li><i class="bi bi-geo-alt"></i>Store address, City, Country</li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6>Follow Us</h6>
+        <div class="social">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://wa.me/920000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+        <div class="finfo">
+          <div><i class="bi bi-calendar3"></i><span class="tk-date"></span></div>
+          <div><i class="bi bi-clock"></i><span class="tk-time"></span></div>
+          <div><i class="bi bi-geo"></i><span class="tk-loc">Locating…</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2026 Alberto Watch Company. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- Bottom ticker: date, time, location -->
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<!-- ============ SIGN UP (full form) ============ -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen"><div class="modal-content">
+    <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+      <span class="brand"><span class="monogram">AC</span></span>
+      <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="auth-wrap w-100">
+      <h2 class="auth-title text-center">Create your account</h2>
+      <p class="text-center mb-4">Join Alberto for order tracking, service reminders and early access.</p>
+      <form id="signupForm" class="row g-3" novalidate>
+        <div class="col-md-6"><input id="suFirst" class="form-control" placeholder="First name" required></div>
+        <div class="col-md-6"><input id="suLast" class="form-control" placeholder="Last name" required></div>
+        <div class="col-md-6"><input type="email" id="suEmail" class="form-control" placeholder="Email" required></div>
+        <div class="col-md-6"><input type="tel" id="suPhone" class="form-control" placeholder="Phone"></div>
+        <div class="col-md-6"><input id="suCity" class="form-control" placeholder="City"></div>
+        <div class="col-md-6">
+          <select id="suGender" class="form-select"><option value="">Gender (optional)</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select>
+        </div>
+        <div class="col-md-6"><input type="password" id="suPass" class="form-control" placeholder="Password (min 6 characters)" required></div>
+        <div class="col-md-6"><input type="password" id="suPass2" class="form-control" placeholder="Confirm password" required></div>
+        <div class="col-12 form-check ms-2"><input type="checkbox" class="form-check-input" id="suTerms"><label class="form-check-label small" for="suTerms">I agree to the terms and privacy policy</label></div>
+        <div class="col-12"><button type="submit" class="btn-gold w-100">Create account</button></div>
+        <div class="col-12 small text-center" id="suMsg" role="status"></div>
+        <div class="col-12 small text-center">Already have an account? <a href="#" id="toLogin" class="ulink">Sign in</a></div>
+      </form>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============ USER (login / profile) ============ -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4">
+    <button class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+
+    <div id="userLogin">
+      <h3 class="auth-title text-center mb-3">Welcome back</h3>
+      <form id="loginForm" class="row g-3" novalidate>
+        <div class="col-12"><input type="email" id="liEmail" class="form-control" placeholder="Email" required></div>
+        <div class="col-12"><input type="password" id="liPass" class="form-control" placeholder="Password" required></div>
+        <div class="col-12"><button type="submit" class="btn-gold w-100">Sign In</button></div>
+        <div class="col-12 small text-center" id="liMsg" role="status"></div>
+        <div class="col-12 small text-center">New here? <a href="#" id="toSignup" class="ulink">Create an account</a></div>
+      </form>
+    </div>
+
+    <div id="userProfile" class="d-none text-center">
+      <span class="avatar avatar-lg mx-auto mb-3" id="pAvatar">A</span>
+      <h3 class="auth-title" id="pName">Name</h3>
+      <p class="mb-1" id="pEmail"></p>
+      <p class="small" id="pCity"></p>
+      <button class="btn-line" id="logoutBtn">Sign out</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ===== Icons: overlay, sign-in modal, bag drawer ===== -->
+<div class="awc-overlay" id="awcOverlay"></div>
+
+<div class="awc-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+  <div class="awc-modal-card">
+    <button class="awc-close" type="button" data-close aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div class="awc-modal-logo"><span>AC</span></div>
+
+    <!-- signed out -->
+    <div id="authForms">
+      <h2 id="authTitle">Welcome</h2>
+      <div class="auth-tabs">
+        <button type="button" class="active" data-tab="login">Sign In</button>
+        <button type="button" data-tab="register">Create Account</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="awc-field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com">
+          <p class="awc-err" data-for="loginEmail"></p>
+        </div>
+        <div class="awc-field">
+          <label for="loginPass">Password</label>
+          <div class="awc-pass">
+            <input type="password" id="loginPass" autocomplete="current-password" placeholder="Your password">
+            <button type="button" class="pass-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+          </div>
+          <p class="awc-err" data-for="loginPass"></p>
+        </div>
+        <button type="submit" class="awc-btn">Sign In</button>
+        <p class="awc-switch">New here? <a href="#" data-tab="register">Create an account</a></p>
+      </form>
+
+      <form id="registerForm" novalidate style="display:none">
+        <div class="awc-field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" autocomplete="name" placeholder="Your full name">
+          <p class="awc-err" data-for="regName"></p>
+        </div>
+        <div class="awc-field">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com">
+          <p class="awc-err" data-for="regEmail"></p>
+        </div>
+        <div class="awc-field">
+          <label for="regPass">Password</label>
+          <div class="awc-pass">
+            <input type="password" id="regPass" autocomplete="new-password" placeholder="At least 6 characters">
+            <button type="button" class="pass-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+          </div>
+          <p class="awc-err" data-for="regPass"></p>
+        </div>
+        <div class="awc-field">
+          <label for="regPass2">Confirm Password</label>
+          <input type="password" id="regPass2" autocomplete="new-password" placeholder="Repeat your password">
+          <p class="awc-err" data-for="regPass2"></p>
+        </div>
+        <button type="submit" class="awc-btn">Create Account</button>
+        <p class="awc-switch">Already have an account? <a href="#" data-tab="login">Sign in</a></p>
+      </form>
+    </div>
+
+    <!-- signed in -->
+    <div id="accountView" style="display:none">
+      <h2>Hello, <span id="acctName"></span></h2>
+      <p class="acct-email" id="acctEmail"></p>
+      <p class="acct-msg" id="acctMsg"></p>
+      <h3 class="acct-sub">Your Orders</h3>
+      <ul class="acct-orders" id="acctOrders"></ul>
+      <button type="button" class="awc-btn awc-btn-outline" id="signOutBtn">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<aside class="awc-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your Bag <span id="cartTitleCount">0</span></h2>
+    <button class="awc-close-inline" type="button" data-close aria-label="Close"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="drawer-total"><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div>
+    <a class="awc-btn" id="checkoutBtn" href="contact.html">Checkout</a>
+    <button type="button" class="drawer-clear" id="clearCart">Clear bag</button>
+  </div>
+</aside>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('awcNavToggle');
+    const toggleIcon = document.getElementById('awcNavToggleIcon');
+    const navMenu = document.getElementById('awcNav');
+
+    if (!toggleBtn || !navMenu) return;
+
+    function setMenuState(open) {
+      navMenu.classList.toggle('show', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (toggleIcon) {
+        toggleIcon.className = open ? 'bi bi-x-lg' : 'bi bi-list';
+      }
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const nextState = !navMenu.classList.contains('show');
+      setMenuState(nextState);
+    });
+
+    navMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        setMenuState(false);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

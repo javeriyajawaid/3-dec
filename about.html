@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alberto Watch Company | About Our Atelier &amp; Heritage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Firebase Compat SDKs (App + Auth) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-ivory: #F8F6EF;
+      --bg-beige: #F1EEE6;
+      --text-charcoal: #252525;
+      --text-dark: #303030;
+      --text-muted: #6E6A63;
+      --gold-accent: #C6A45C;
+      --gold-hover: #B39048;
+      --border-subtle: #E4DFD3;
+      --danger: #9B3B3B;
+      --success: #2F6B4E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--text-charcoal);
+      font-weight: 600;
+    }
+
+    .display-crest {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.16em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= SINGLE-LINE COMPACT NAVBAR ================= */
+    header {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .ac-monogram {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--gold-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-charcoal);
+      background-color: var(--bg-ivory);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-title strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      color: var(--text-charcoal);
+    }
+
+    .brand-title span {
+      font-size: 0.54rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+      color: var(--text-dark);
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--gold-accent);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .nav-toggle-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-charcoal);
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-toggle-btn:hover {
+      border-color: var(--gold-accent);
+      background-color: var(--bg-ivory);
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-charcoal);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem;
+      position: relative;
+      transition: opacity 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      opacity: 0.72;
+    }
+
+    .user-status-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      background-color: var(--gold-accent);
+      color: var(--bg-white);
+      font-size: 0.6rem;
+      font-weight: 600;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MOVING TICKER ================= */
+    .ticker-bar {
+      background-color: var(--text-charcoal);
+      color: var(--bg-ivory);
+      overflow: hidden;
+      padding: 0.42rem 0;
+      border-bottom: 1px solid var(--gold-accent);
+      position: relative;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 34s linear infinite;
+    }
+
+    .ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0 1.75rem;
+      font-size: 0.67rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--bg-ivory);
+    }
+
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--gold-accent);
+      display: inline-block;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn-gold {
+      background-color: var(--gold-accent);
+      color: var(--bg-white);
+      border: 1px solid var(--gold-accent);
+      padding: 0.7rem 1.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+      border-color: var(--gold-hover);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-charcoal);
+      border: 1px solid var(--text-charcoal);
+      padding: 0.7rem 1.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--text-charcoal);
+      color: var(--bg-white);
+    }
+
+    /* ================= TYPOGRAPHIC EDITORIAL HERO (NO IMAGES) ================= */
+    .about-hero {
+      background-color: var(--bg-beige);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 3.1rem 1.5rem;
+    }
+
+    .about-hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      display: inline-block;
+      border-bottom: 1px solid var(--gold-accent);
+      padding-bottom: 0.25rem;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2.05rem, 3.6vw, 2.85rem);
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.01em;
+    }
+
+    .about-hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .about-hero p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.45rem;
+      max-width: 510px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    /* Architectural Typographic Crest Plaque */
+    .typographic-plaque {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      padding: 0.6rem;
+      box-shadow: 0 8px 24px rgba(37, 37, 37, 0.04);
+    }
+
+    .plaque-inner {
+      border: 1px solid var(--gold-accent);
+      background-color: var(--bg-ivory);
+      padding: 1.85rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plaque-monogram {
+      width: 58px;
+      height: 58px;
+      border: 1.5px solid var(--gold-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      background-color: var(--bg-white);
+      margin-bottom: 0.85rem;
+    }
+
+    .plaque-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.24em;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      text-transform: uppercase;
+    }
+
+    .plaque-rule {
+      width: 44px;
+      height: 1px;
+      background-color: var(--gold-accent);
+      margin: 0.75rem auto;
+    }
+
+    .plaque-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      line-height: 1.45;
+      max-width: 270px;
+    }
+
+    .plaque-meta {
+      margin-top: 0.95rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.85rem 1.5rem 3.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.9rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .gold-divider {
+      width: 48px;
+      height: 1.5px;
+      background-color: var(--gold-accent);
+      margin: 0.65rem auto 0;
+    }
+
+    /* ================= EDITORIAL MANIFESTO & STATS ================= */
+    .story-section {
+      margin-bottom: 3.25rem;
+    }
+
+    .manifesto-banner {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold-accent);
+      padding: 1.65rem 2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .manifesto-banner blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      color: var(--text-charcoal);
+      line-height: 1.45;
+      max-width: 740px;
+      margin: 0 auto 0.55rem;
+    }
+
+    .manifesto-banner cite {
+      font-style: normal;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .story-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      padding: 1.65rem;
+    }
+
+    .story-card-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .story-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .story-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+    }
+
+    .stats-strip {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-box {
+      padding: 1.35rem 1rem;
+      text-align: center;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .stat-box:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ================= PILLARS & HERITAGE TIMELINE ================= */
+    .pillars-section {
+      margin-bottom: 1rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      padding: 1.55rem;
+      border-top: 2px solid var(--gold-accent);
+    }
+
+    .pillar-numeral {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      margin-bottom: 0.45rem;
+      display: inline-block;
+      border-bottom: 1px solid var(--gold-accent);
+      padding-bottom: 0.15rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    .heritage-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      padding: 1.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .heritage-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.1rem;
+    }
+
+    .heritage-step {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      padding: 1.2rem;
+    }
+
+    .heritage-year {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-charcoal);
+      border-bottom: 1px solid var(--gold-accent);
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.2rem;
+    }
+
+    .heritage-step p {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ================= FORM & MODAL STYLES ================= */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-ivory);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-charcoal);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold-accent);
+      background-color: var(--bg-white);
+    }
+
+    .auth-feedback {
+      font-size: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-ivory);
+      display: none;
+    }
+
+    .auth-feedback.error {
+      border-color: var(--danger);
+      color: var(--danger);
+      display: block;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(37, 37, 37, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--gold-accent);
+      width: 100%;
+      max-width: 410px;
+      padding: 1.75rem;
+      position: relative;
+      animation: fadeIn 0.25s ease;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .cart-modal-box {
+      max-width: 460px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-charcoal);
+      line-height: 1;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.15rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.55rem;
+      background: none;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab.active {
+      color: var(--text-charcoal);
+      border-bottom-color: var(--gold-accent);
+    }
+
+    .cart-items-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin: 1rem 0;
+      padding-right: 0.25rem;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-row-info h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .cart-row-info p {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-ivory);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .cart-summary-bar {
+      background-color: var(--bg-ivory);
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    /* ================= COMPACT FOOTER ================= */
+    footer {
+      background-color: var(--text-charcoal);
+      color: var(--bg-ivory);
+      border-top: 2px solid var(--gold-accent);
+      padding: 2.75rem 1.5rem 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(228, 223, 211, 0.15);
+    }
+
+    .footer-brand .ac-monogram {
+      background-color: transparent;
+      color: var(--bg-ivory);
+    }
+
+    .footer-brand strong {
+      color: var(--bg-ivory);
+    }
+
+    .footer-brand p {
+      font-size: 0.78rem;
+      color: #BDB8AE;
+      margin-top: 0.75rem;
+      max-width: 280px;
+      line-height: 1.55;
+    }
+
+    .footer-col h4 {
+      color: var(--bg-white);
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-col a,
+    .footer-col span {
+      font-size: 0.77rem;
+      color: #BDB8AE;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--bg-white);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .social-link {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--gold-accent);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-ivory);
+      transition: background-color 0.25s ease;
+    }
+
+    .social-link:hover {
+      background-color: var(--gold-accent);
+    }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 1.25rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      color: #9E9990;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (min-width: 768px) {
+      .nav-toggle-btn {
+        display: none !important;
+      }
+
+      .nav-links {
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 0.6rem 1rem;
+        gap: 0.75rem;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .nav-links a {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+      .about-hero-inner,
+      .story-grid,
+      .pillars-grid,
+      .heritage-list {
+        grid-template-columns: 1fr;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-box:nth-child(2) {
+        border-right: none;
+      }
+      .stat-box:nth-child(1),
+      .stat-box:nth-child(2) {
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .nav-toggle-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-white);
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: 0 10px 24px rgba(37, 37, 37, 0.08);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1rem;
+        z-index: 1050;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 0.65rem 0.25rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .brand-title span {
+        display: none;
+      }
+      .brand-title strong {
+        font-size: 1.1rem;
+        letter-spacing: 0.14em;
+      }
+      .ac-monogram {
+        width: 30px;
+        height: 30px;
+        font-size: 0.88rem;
+      }
+      .user-status-label {
+        display: none;
+      }
+      .about-hero {
+        padding: 2.1rem 1rem;
+      }
+      .manifesto-banner {
+        padding: 1.25rem 1.15rem;
+      }
+      .container {
+        padding: 2rem 1rem 2.75rem;
+      }
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+      .stat-box {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .stat-box:last-child {
+        border-bottom: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SINGLE-LINE HEADER ================= -->
+  <header>
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-logo">
+        <div class="ac-monogram">AC</div>
+        <div class="brand-title">
+          <strong>ALBERTO</strong>
+          <span>Watch Company</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">products</a></li>
+        <li><a href="technology.html">Technology</a></li>
+      <li><a href="store.html">store Locator</a></li>
+     <li><a href="support.html">Support</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+         <li><a href="contact.html" class="active">contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- User Account Icon Button -->
+        <button type="button" class="icon-btn" id="userModalTrigger" aria-label="Account Login or Logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="user-status-label" id="navUserLabel">Sign In</span>
+        </button>
+
+        <!-- Shopping Cart Icon Button -->
+        <button type="button" class="icon-btn" id="cartModalTrigger" aria-label="View Shopping Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartCountBadge">2</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle-btn"
+          id="navToggleBtn"
+          aria-label="Toggle navigation menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
+        >
+          <svg id="navToggleIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MOVING TICKER ================= -->
+  <div class="ticker-bar" role="region" aria-label="Brand Announcements">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span> Alberto Watch Company — Precision Timekeeping &amp; Architectural Restraint</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> Hand-Assembled Calibers Tested Across Six Positions</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> Ivory Cream, Charcoal &amp; Champagne Gold Horological Heritage</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> Official Boutiques &amp; Master Service Atelier</span>
+      <!-- Duplicated set for seamless continuous scroll -->
+      <span class="ticker-item"><span class="ticker-dot"></span> Alberto Watch Company — Precision Timekeeping &amp; Architectural Restraint</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> Hand-Assembled Calibers Tested Across Six Positions</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> Ivory Cream, Charcoal &amp; Champagne Gold Horological Heritage</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> Official Boutiques &amp; Master Service Atelier</span>
+    </div>
+  </div>
+
+  <!-- ================= TYPOGRAPHIC EDITORIAL HERO ================= -->
+  <section class="about-hero">
+    <div class="about-hero-inner">
+      <div>
+        <span class="hero-eyebrow">About Alberto Watch Company</span>
+        <h1>Measured Time. <em>Enduring Character.</em></h1>
+        <p>Founded with a devotion to mechanical clarity and balanced proportions, Alberto crafts refined timepieces designed to remain accurate, legible, and relevant across generations.</p>
+        <div class="hero-cta-group">
+          <a href="products.html" class="btn-gold">Explore Collection</a>
+          <a href="support.html" class="btn-outline">Client Support</a>
+        </div>
+      </div>
+
+      <!-- Pure Typographic Crest Card (No External Images) -->
+      <div class="typographic-plaque" aria-label="Alberto Atelier Crest">
+        <div class="plaque-inner">
+          <div class="plaque-monogram">AC</div>
+          <div class="plaque-title">Alberto Atelier</div>
+          <div class="plaque-rule"></div>
+          <p class="plaque-quote">&ldquo;Precision is not an ornament; it is the quiet discipline inside every second.&rdquo;</p>
+          <span class="plaque-meta">Geneva &bull; Haute Horlogerie</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="container">
+
+    <!-- PHILOSOPHY, MANIFESTO & METRICS -->
+    <section class="story-section">
+      <div class="section-header">
+        <h2>Our Philosophy</h2>
+        <p>Every Alberto timepiece unites clean dial architecture, hand-finished bridges, and dependable movement engineering.</p>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="manifesto-banner">
+        <blockquote>&ldquo;A wristwatch should never compete with the person wearing it—it should anchor their presence with calm symmetry and unwavering accuracy.&rdquo;</blockquote>
+        <cite>— The Master Watchmakers of Alberto Watch Company</cite>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-card">
+          <span class="story-card-kicker">Chapter I &bull; Proportion</span>
+          <h3>Quiet Horological Authority</h3>
+          <p>We believe true luxury never relies on excess. Each case profile, brushed bezel, and satin-finished index is proportioned so light moves naturally across the wrist without visual clutter.</p>
+        </div>
+        <div class="story-card">
+          <span class="story-card-kicker">Chapter II &bull; Permanence</span>
+          <h3>Built for Longevity</h3>
+          <p>From anti-reflective sapphire crystals to multi-position chronometer regulation, every watch is engineered to be worn daily and serviced cleanly for decades to come.</p>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-num">72 HRS</div>
+          <div class="stat-label">Power Reserve</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100 M</div>
+          <div class="stat-label">Water Resistance</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">VI POS</div>
+          <div class="stat-label">Timing Regulation</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Bench Inspected</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFT PILLARS & MILESTONES -->
+    <section class="pillars-section">
+      <div class="section-header">
+        <h2>Craftsmanship &amp; Milestones</h2>
+        <p>Three core disciplines guide how we design, assemble, and support our timepieces.</p>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-numeral">I</span>
+          <h3>Balanced Case Geometry</h3>
+          <p>Slim lugs and contoured casebacks hug the wrist evenly, pairing refined dress proportions with everyday durability.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-numeral">II</span>
+          <h3>Calibrated Movements</h3>
+          <p>Each movement undergoes torque checks, beat-error tuning, and thermal stability testing before leaving our bench.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-numeral">III</span>
+          <h3>Transparent Service Care</h3>
+          <p>Clear repair tiers, serial verification, and dedicated client support keep every watch performing at its best.</p>
+        </div>
+      </div>
+
+      <div class="heritage-box">
+        <h3 style="font-size: 1.5rem;">Atelier Evolution</h3>
+        <div class="heritage-list">
+          <div class="heritage-step">
+            <div class="heritage-year">Foundations</div>
+            <p>Established the AC monogram standard focused on high-contrast dials, crisp indices, and reliable automatic calibers.</p>
+          </div>
+          <div class="heritage-step">
+            <div class="heritage-year">Refinement</div>
+            <p>Expanded our chronograph and dress collections with upgraded sapphire optics and tighter movement tolerances.</p>
+          </div>
+          <div class="heritage-step">
+            <div class="heritage-year">Present Day</div>
+            <p>Serving collectors online and through dedicated boutiques with complete care, diagnostics, and restoration support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FIREBASE USER LOGIN / LOGOUT MODAL ================= -->
+  <div class="modal-backdrop" id="userModalBackdrop" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeUserModal" aria-label="Close Account Modal">&times;</button>
+
+      <!-- Logged Out View: Full Firebase Login & Register Form -->
+      <div id="loggedOutSection">
+        <div style="text-align: center; margin-bottom: 1rem;">
+          <div class="ac-monogram" style="margin: 0 auto 0.5rem;">AC</div>
+          <h3 style="font-size: 1.5rem;">Alberto Client Portal</h3>
+          <p style="font-size: 0.75rem; color: var(--text-muted);">Sign in with Firebase Authentication to manage your profile &amp; orders.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
+          <button type="button" class="auth-tab" id="tabRegister">Create Account</button>
+        </div>
+
+        <div class="auth-feedback" id="authFeedbackMsg"></div>
+
+        <form id="authForm">
+          <div class="form-group" id="registerNameGroup" style="display: none; margin-bottom: 0.85rem;">
+            <label for="authFullName">Full Name</label>
+            <input type="text" id="authFullName" placeholder="Enter your full name" />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" placeholder="client@albertowatches.com" required />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.1rem;">
+            <label for="authPassword">Password (Min 6 characters)</label>
+            <input type="password" id="authPassword" placeholder="Enter password" minlength="6" required />
+          </div>
+
+          <button type="submit" class="btn-gold" style="width: 100%;" id="authSubmitBtn">Sign In to Account</button>
+        </form>
+      </div>
+
+      <!-- Logged In View: Firebase Account Summary & Logout Button -->
+      <div id="loggedInSection" style="display: none; text-align: center;">
+        <div class="ac-monogram" style="margin: 0 auto 0.6rem;">AC</div>
+        <h3 style="font-size: 1.5rem;">Welcome, <span id="activeUserName">Member</span></h3>
+        <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 1.15rem;" id="activeUserEmail">client@example.com</p>
+
+        <div style="background-color: var(--bg-ivory); border: 1px solid var(--border-subtle); padding: 0.85rem; margin-bottom: 1.15rem; text-align: left; font-size: 0.77rem;">
+          <p><strong>Authentication:</strong> Verified Firebase Session</p>
+          <p style="margin-top: 0.3rem;"><strong>Membership Tier:</strong> Alberto Collector Circle</p>
+        </div>
+
+        <button type="button" class="btn-outline" style="width: 100%;" id="logoutBtn">Logout of Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHOPPING CART MODAL ================= -->
+  <div class="modal-backdrop" id="cartModalBackdrop" aria-hidden="true">
+    <div class="modal-box cart-modal-box">
+      <button type="button" class="modal-close" id="closeCartModal" aria-label="Close Shopping Cart">&times;</button>
+
+      <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.7rem;">
+        <h3 style="font-size: 1.5rem;">Your Shopping Bag</h3>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">Review your selected Alberto timepieces before checkout.</p>
+      </div>
+
+      <div class="cart-items-list" id="cartItemsContainer">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div class="cart-summary-bar">
+        <div>
+          <span style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); display: block;">Estimated Subtotal</span>
+          <strong style="font-size: 1.05rem;" id="cartSubtotal">$11,300</strong>
+        </div>
+        <span style="font-size: 0.72rem; color: var(--text-muted);">Insured Express Delivery</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+        <button type="button" class="btn-gold" style="width: 100%;" id="proceedCartCheckoutBtn">Proceed to Watch Checkout</button>
+        <a href="products.html" class="btn-outline" style="width: 100%; text-align: center; display: block;">Shop Collection</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <div class="ac-monogram">AC</div>
+          <div class="brand-title">
+            <strong>ALBERTO</strong>
+            <span>Watch Company</span>
+          </div>
+        </a>
+        <p>Crafting enduring Swiss-inspired timepieces and providing lifetime horological restoration for discerning collectors worldwide.</p>
+
+        <!-- Social Media Icons -->
+        <div class="social-icons" aria-label="Social Media Links">
+          <a href="#instagram" class="social-link" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#facebook" class="social-link" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#twitter" class="social-link" aria-label="X / Twitter">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+            </svg>
+          </a>
+          <a href="#youtube" class="social-link" aria-label="YouTube">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Watch Collection</a></li>
+          <li><a href="about.html">About Alberto</a></li>
+          <li><a href="stores.html">Boutique Locator</a></li>
+          <li><a href="support.html">Support &amp; Repair</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Client Care</h4>
+        <ul>
+          <li><a href="support.html#repair-service-form">Book a Watch Repair</a></li>
+          <li><a href="support.html#faq-section">Warranty &amp; Pricing Policy</a></li>
+          <li><a href="stores.html">Visit a Boutique</a></li>
+          <li><a href="products.html">Browse Timepieces</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Geneva &amp; Global Concierge</h4>
+        <ul>
+          <li><a href="mailto:concierge@albertowatches.com">concierge@albertowatches.com</a></li>
+          <li><a href="tel:+41228190400">+41 22 819 04 00</a></li>
+          <li><span>Mon – Sat: 09:00 – 19:00 CET</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Alberto Watch Company (AC). All Rights Reserved.</span>
+      <span>Privacy Policy &bull; Terms of Horological Service</span>
+    </div>
+  </footer>
+
+  <!-- ================= INTERNAL JAVASCRIPT WITH FIREBASE AUTH ================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------------- 00. MOBILE NAVBAR TOGGLE ---------------- */
+      const navToggleBtn = document.getElementById('navToggleBtn');
+      const navToggleIcon = document.getElementById('navToggleIcon');
+      const navLinks = document.getElementById('navLinks');
+
+      if (navToggleBtn && navLinks) {
+        function setNavOpen(isOpen) {
+          navLinks.classList.toggle('open', isOpen);
+          navToggleBtn.setAttribute('aria-expanded', String(isOpen));
+          if (navToggleIcon) {
+            navToggleIcon.innerHTML = isOpen
+              ? '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>'
+              : '<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>';
+          }
+        }
+
+        navToggleBtn.addEventListener('click', () => {
+          setNavOpen(!navLinks.classList.contains('open'));
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setNavOpen(false));
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 768) {
+            setNavOpen(false);
+          }
+        });
+      }
+
+      /* ---------------- 0. FIREBASE CONFIGURATION ---------------- */
+      const firebaseConfig = {
+        apiKey: "YOUR_FIREBASE_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_FIREBASE_APP_ID"
+      };
+
+      let firebaseAuth = null;
+      const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
+
+      if (typeof firebase !== 'undefined' && isFirebaseConfigured) {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        firebaseAuth = firebase.auth();
+      }
+
+      /* ---------------- 1. FIREBASE USER LOGIN / LOGOUT MODAL ---------------- */
+      const userModalBackdrop = document.getElementById('userModalBackdrop');
+      const userModalTrigger = document.getElementById('userModalTrigger');
+      const closeUserModal = document.getElementById('closeUserModal');
+      const navUserLabel = document.getElementById('navUserLabel');
+      const loggedOutSection = document.getElementById('loggedOutSection');
+      const loggedInSection = document.getElementById('loggedInSection');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const registerNameGroup = document.getElementById('registerNameGroup');
+      const authSubmitBtn = document.getElementById('authSubmitBtn');
+      const authForm = document.getElementById('authForm');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const authFeedbackMsg = document.getElementById('authFeedbackMsg');
+
+      let isRegisterMode = false;
+
+      function showAuthMessage(text, type) {
+        authFeedbackMsg.textContent = text;
+        authFeedbackMsg.className = 'auth-feedback ' + type;
+      }
+
+      function clearAuthMessage() {
+        authFeedbackMsg.textContent = '';
+        authFeedbackMsg.className = 'auth-feedback';
+      }
+
+      function renderUserSession(userObj) {
+        if (userObj) {
+          const name = userObj.displayName || userObj.email.split('@')[0];
+          navUserLabel.textContent = name.split(' ')[0];
+          loggedOutSection.style.display = 'none';
+          loggedInSection.style.display = 'block';
+          document.getElementById('activeUserName').textContent = name;
+          document.getElementById('activeUserEmail').textContent = userObj.email;
+        } else {
+          navUserLabel.textContent = 'Sign In';
+          loggedOutSection.style.display = 'block';
+          loggedInSection.style.display = 'none';
+        }
+      }
+
+      if (firebaseAuth) {
+        firebaseAuth.onAuthStateChanged((user) => {
+          renderUserSession(user);
+        });
+      } else {
+        const savedLocal = JSON.parse(localStorage.getItem('albertoUser')) || null;
+        renderUserSession(savedLocal);
+      }
+
+      userModalTrigger.addEventListener('click', () => {
+        clearAuthMessage();
+        userModalBackdrop.classList.add('open');
+      });
+
+      closeUserModal.addEventListener('click', () => {
+        userModalBackdrop.classList.remove('open');
+      });
+
+      tabLogin.addEventListener('click', () => {
+        isRegisterMode = false;
+        clearAuthMessage();
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        registerNameGroup.style.display = 'none';
+        authSubmitBtn.textContent = 'Sign In to Account';
+      });
+
+      tabRegister.addEventListener('click', () => {
+        isRegisterMode = true;
+        clearAuthMessage();
+        tabRegister.classList.add('active');
+        tabLogin.classList.remove('active');
+        registerNameGroup.style.display = 'flex';
+        authSubmitBtn.textContent = 'Create Alberto Account';
+      });
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAuthMessage();
+
+        const email = document.getElementById('authEmail').value.trim();
+        const password = document.getElementById('authPassword').value;
+        const enteredName = document.getElementById('authFullName').value.trim();
+
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = isRegisterMode ? 'Creating Account...' : 'Signing In...';
+
+        try {
+          if (firebaseAuth) {
+            if (isRegisterMode) {
+              const cred = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+              if (enteredName) {
+                await cred.user.updateProfile({ displayName: enteredName });
+              }
+              renderUserSession(cred.user);
+            } else {
+              const cred = await firebaseAuth.signInWithEmailAndPassword(email, password);
+              renderUserSession(cred.user);
+            }
+          } else {
+            const displayName = isRegisterMode && enteredName
+              ? enteredName
+              : email.split('@')[0].replace(/[^a-zA-Z0-9]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+            const localUser = { displayName, email };
+            localStorage.setItem('albertoUser', JSON.stringify(localUser));
+            renderUserSession(localUser);
+          }
+          authForm.reset();
+        } catch (err) {
+          showAuthMessage(err.message || 'Authentication failed. Please check your credentials.', 'error');
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = isRegisterMode ? 'Create Alberto Account' : 'Sign In to Account';
+        }
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        try {
+          if (firebaseAuth) {
+            await firebaseAuth.signOut();
+          } else {
+            localStorage.removeItem('albertoUser');
+            renderUserSession(null);
+          }
+          clearAuthMessage();
+        } catch (err) {
+          alert('Error signing out: ' + err.message);
+        }
+      });
+
+      /* ---------------- 2. SHOPPING CART MODAL ---------------- */
+      const cartModalBackdrop = document.getElementById('cartModalBackdrop');
+      const cartModalTrigger = document.getElementById('cartModalTrigger');
+      const closeCartModal = document.getElementById('closeCartModal');
+      const cartItemsContainer = document.getElementById('cartItemsContainer');
+      const cartSubtotalEl = document.getElementById('cartSubtotal');
+      const cartCountBadge = document.getElementById('cartCountBadge');
+      const proceedCartCheckoutBtn = document.getElementById('proceedCartCheckoutBtn');
+
+      let cartItems = [
+        { id: 1, name: 'Alberto Sovereign Perpetual', ref: 'Ref. AC-901', price: 6800, qty: 1 },
+        { id: 2, name: 'Alberto Classique Rose Gold', ref: 'Ref. AC-412', price: 4500, qty: 1 }
+      ];
+
+      function renderCart() {
+        cartItemsContainer.innerHTML = '';
+        let total = 0;
+        let count = 0;
+
+        if (cartItems.length === 0) {
+          cartItemsContainer.innerHTML = '<p style="text-align:center; color: var(--text-muted); padding: 1.25rem 0; font-size: 0.8rem;">Your shopping bag is currently empty.</p>';
+        } else {
+          cartItems.forEach((item) => {
+            total += item.price * item.qty;
+            count += item.qty;
+            const row = document.createElement('div');
+            row.className = 'cart-row';
+            row.innerHTML = `
+              <div class="cart-row-info">
+                <h4>${item.name}</h4>
+                <p>${item.ref} &bull; $${item.price.toLocaleString()}</p>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+                <span style="font-size:0.8rem; min-width:16px; text-align:center;">${item.qty}</span>
+                <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
+              </div>
+            `;
+            cartItemsContainer.appendChild(row);
+          });
+        }
+
+        cartSubtotalEl.textContent = `$${total.toLocaleString()}`;
+        cartCountBadge.textContent = count;
+      }
+
+      cartItemsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.qty-btn');
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        const action = btn.dataset.action;
+        const found = cartItems.find((i) => i.id === id);
+        if (!found) return;
+
+        if (action === 'inc') found.qty += 1;
+        if (action === 'dec') {
+          found.qty -= 1;
+          if (found.qty <= 0) {
+            cartItems = cartItems.filter((i) => i.id !== id);
+          }
+        }
+        renderCart();
+      });
+
+      cartModalTrigger.addEventListener('click', () => {
+        renderCart();
+        cartModalBackdrop.classList.add('open');
+      });
+
+      closeCartModal.addEventListener('click', () => {
+        cartModalBackdrop.classList.remove('open');
+      });
+
+      proceedCartCheckoutBtn.addEventListener('click', () => {
+        if (cartItems.length === 0) return;
+        alert('Thank you for shopping with Alberto Watch Company! Redirecting you to complete your watch purchase.');
+        window.location.href = 'products.html';
+      });
+
+      window.addEventListener('click', (e) => {
+        if (e.target === userModalBackdrop) userModalBackdrop.classList.remove('open');
+        if (e.target === cartModalBackdrop) cartModalBackdrop.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

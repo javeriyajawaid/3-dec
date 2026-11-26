@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boutique & Store Locator | TIME ORA Luxury Horology</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Leaflet Map CSS (For Interactive Boutique Map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    /* =========================================
+       LUXURY EDITORIAL PALETTE & RESET
+       ========================================= */
+    :root {
+      --bg-ivory: #F8F6EF;
+      --bg-white: #FFFFFF;
+      --bg-beige: #F1EEE6;
+      --charcoal-dark: #252525;
+      --charcoal-mid: #303030;
+      --text-muted: #66635E;
+      --champagne-gold: #C6A45C;
+      --champagne-hover: #B39048;
+      --border-subtle: #E4DFD3;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--charcoal-dark);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s ease;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    /* =========================================
+       SINGLE-LINE COMPACT HEADER & NAVBAR
+       ========================================= */
+    header {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-single {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    /* Brand Logo */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-monogram {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--champagne-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--charcoal-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--charcoal-dark);
+      text-transform: uppercase;
+    }
+
+    /* Single-Line Navigation Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--charcoal-mid);
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--champagne-gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--charcoal-dark);
+      font-weight: 600;
+    }
+
+    /* Icon-Only Header Controls (No Boxed Frames) */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-toggle-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--charcoal-dark);
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-toggle-btn:hover {
+      border-color: var(--champagne-gold);
+      background-color: var(--bg-ivory);
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      color: var(--charcoal-dark);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--champagne-gold);
+      transform: translateY(-1px);
+    }
+
+    .user-status-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      color: var(--charcoal-mid);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -3px;
+      right: -7px;
+      background-color: var(--charcoal-dark);
+      color: var(--bg-white);
+      font-size: 10px;
+      font-weight: 600;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--champagne-gold);
+    }
+
+    /* =========================================
+       LIVE SCROLLING TICKER UNDER HEADER
+       ========================================= */
+    .ticker-bar {
+      background-color: var(--charcoal-dark);
+      color: var(--bg-ivory);
+      height: 32px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--champagne-gold);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 32s linear infinite;
+    }
+
+    .ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 36px;
+      white-space: nowrap;
+    }
+
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--champagne-gold);
+      display: inline-block;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =========================================
+       HERO / PAGE BANNER (EDITORIAL SPLIT)
+       ========================================= */
+    .locator-hero {
+      background-color: var(--bg-beige);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 48px 28px;
+    }
+
+    .locator-hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--charcoal-mid);
+      display: inline-block;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--champagne-gold);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--charcoal-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .geo-action-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-luxury-dark {
+      background-color: var(--charcoal-dark);
+      color: var(--bg-white);
+      border: 1px solid var(--charcoal-dark);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-luxury-dark:hover {
+      background-color: var(--charcoal-mid);
+      border-color: var(--champagne-gold);
+    }
+
+    .btn-luxury-gold {
+      background-color: var(--champagne-gold);
+      color: var(--charcoal-dark);
+      border: 1px solid var(--champagne-gold);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-luxury-gold:hover {
+      background-color: var(--champagne-hover);
+    }
+
+    /* =========================================
+       MAIN STORE LOCATOR WORKSPACE
+       ========================================= */
+    .locator-container {
+      max-width: 1320px;
+      margin: 40px auto 64px;
+      padding: 0 28px;
+    }
+
+    .locator-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* Left Panel: Search, City Filter & Boutique List */
+    .boutique-sidebar {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      height: 610px;
+      overflow: hidden;
+    }
+
+    .sidebar-controls {
+      padding: 20px;
+      background-color: var(--bg-beige);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-white);
+      color: var(--charcoal-dark);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--champagne-gold);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .city-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .city-pill {
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-white);
+      color: var(--charcoal-mid);
+      transition: all 0.2s ease;
+    }
+
+    .city-pill.active,
+    .city-pill:hover {
+      background-color: var(--charcoal-dark);
+      color: var(--bg-white);
+      border-color: var(--charcoal-dark);
+    }
+
+    .boutique-list {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .boutique-card {
+      padding: 18px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background-color: var(--bg-ivory);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .boutique-card:hover,
+    .boutique-card.active {
+      background-color: var(--bg-white);
+      border-color: var(--champagne-gold);
+      box-shadow: 0 8px 20px rgba(37, 37, 37, 0.06);
+    }
+
+    .boutique-card.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--champagne-gold);
+      border-radius: 6px 0 0 6px;
+    }
+
+    .boutique-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .boutique-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+    }
+
+    .boutique-badge {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background-color: var(--bg-beige);
+      color: var(--charcoal-dark);
+      border: 1px solid var(--champagne-gold);
+      white-space: nowrap;
+    }
+
+    .boutique-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .boutique-meta i {
+      color: var(--charcoal-dark);
+      margin-top: 2px;
+    }
+
+    .boutique-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+    }
+
+    .distance-tag {
+      font-weight: 600;
+      color: var(--charcoal-dark);
+    }
+
+    .book-visit-link {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--charcoal-dark);
+      border-bottom: 1px solid var(--champagne-gold);
+      padding-bottom: 2px;
+    }
+
+    /* Right Panel: Interactive Map & Selected Boutique Preview */
+    .map-wrapper {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 610px;
+      position: relative;
+    }
+
+    #boutiqueMap {
+      width: 100%;
+      flex: 1;
+      z-index: 1;
+    }
+
+    .selected-store-bar {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .store-preview-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .store-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid var(--champagne-gold);
+    }
+
+    .store-preview-info h4 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+    }
+
+    .store-preview-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       PRIVATE APPOINTMENT INLINE CARD
+       ========================================= */
+    .appointment-strip {
+      margin-top: 36px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .appointment-strip h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--charcoal-dark);
+      margin-bottom: 4px;
+    }
+
+    .appointment-strip p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       COMPACT CHARCOAL LUXURY FOOTER
+       ========================================= */
+    footer {
+      background-color: var(--charcoal-dark);
+      color: var(--bg-ivory);
+      border-top: 2px solid var(--champagne-gold);
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 40px 28px 24px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 32px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--bg-white);
+      margin-bottom: 10px;
+    }
+
+    .footer-desc {
+      font-size: 12.5px;
+      color: #C7C2B8;
+      max-width: 300px;
+      margin-bottom: 14px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--bg-white);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(198, 164, 92, 0.4);
+      display: inline-block;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #C7C2B8;
+    }
+
+    .footer-links a:hover {
+      color: var(--bg-white);
+      padding-left: 4px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 25px;
+      border: 1px solid #4A4A4A;
+      background-color: var(--charcoal-mid);
+      color: var(--bg-white);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--champagne-gold);
+    }
+
+    .newsletter-form button {
+      padding: 9px 18px;
+      border-radius: 25px;
+      background-color: var(--champagne-gold);
+      color: var(--charcoal-dark);
+      border: none;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #A8A399;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* =========================================
+       MODALS (FULL LOGIN FORM & CART ORDER FORM)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(25, 25, 25, 0.68);
+      backdrop-filter: blur(3px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-white);
+      border: 1px solid var(--champagne-gold);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      animation: modalFadeIn 0.25s ease;
+    }
+
+    .modal-dialog.modal-lg {
+      max-width: 680px;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      background-color: var(--bg-beige);
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--charcoal-dark);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--charcoal-dark);
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 26px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab.active {
+      color: var(--charcoal-dark);
+      border-bottom-color: var(--champagne-gold);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--charcoal-mid);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-ivory);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--charcoal-dark);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--champagne-gold);
+      background-color: var(--bg-white);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-row-inline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Cart & Order Details Styling */
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-item-left img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      background-color: var(--bg-ivory);
+    }
+
+    .qty-controls button {
+      border: none;
+      background: transparent;
+      padding: 3px 9px;
+      font-weight: 600;
+      color: var(--charcoal-dark);
+    }
+
+    .qty-controls span {
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .order-summary-box {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .summary-line.total {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 8px;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--charcoal-dark);
+    }
+
+    .alert-banner {
+      padding: 12px 16px;
+      border-radius: 4px;
+      background-color: var(--bg-beige);
+      border-left: 3px solid var(--champagne-gold);
+      font-size: 12.5px;
+      color: var(--charcoal-dark);
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* Responsive adjustments while keeping single-line navbar */
+    @media (min-width: 768px) {
+      .nav-toggle-btn {
+        display: none !important;
+      }
+
+      .nav-links {
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .locator-grid {
+        grid-template-columns: 1fr;
+      }
+      .boutique-sidebar,
+      .map-wrapper {
+        height: 480px;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+      .navbar-single {
+        padding: 0 16px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .nav-toggle-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-white);
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: 0 10px 24px rgba(37, 37, 37, 0.08);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px;
+        z-index: 1050;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 10px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       SINGLE-LINE COMPACT HEADER
+       ========================================= -->
+  <header>
+    <nav class="navbar-single" aria-label="Main Navigation">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand-logo">
+        <span class="brand-monogram">AC</span>
+        <span class="brand-name">ALBERTO</span>
+      </a>
+
+      <!-- Single-Line Nav Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">home</a></li>
+        <li><a href="product.html">products</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="store-locator" class="active">Store Locator</a></li>
+        <li><a href="support.html">support</a></li>
+         <li><a href="about.html">about</a></li>
+         <li><a href="contact.html">contact</a></li>
+
+      </ul>
+
+      <!-- Icon-Only Header Controls (No Boxed Frames) -->
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openLoginBtn" title="Client Account Login">
+          <i class="bi bi-person"></i>
+          <span class="user-status-label" id="navUserLabel">Sign In</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" title="Order Bag & Checkout">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge" id="cartCountBadge">2</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle-btn"
+          id="navToggleBtn"
+          title="Toggle Navigation Menu"
+          aria-label="Toggle navigation menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list" id="navToggleIcon"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================
+       SCROLLING LIVE TICKER UNDER HEADER
+       ========================================= -->
+  <div class="ticker-bar" role="region" aria-label="Live Boutique Updates">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item"><span class="ticker-dot"></span> <strong id="liveDateTime">Loading date & time...</strong></span>
+      <span class="ticker-item"><span class="ticker-dot"></span> <span id="liveLocationText">Detecting nearest boutique...</span></span>
+      <span class="ticker-item"><span class="ticker-dot"></span> COMPLIMENTARY INSURED COURIER & IN-BOUTIQUE SIZING ON ALL TIMEPIECES</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> PRIVATE HOROLOGY CONSULTATIONS NOW OPEN AT CLIFTON FLAGSHIP & DUBAI MALL</span>
+      <!-- Duplicate items for seamless infinite loop -->
+      <span class="ticker-item"><span class="ticker-dot"></span> <strong id="liveDateTimeClone">Loading date & time...</strong></span>
+      <span class="ticker-item"><span class="ticker-dot"></span> <span id="liveLocationTextClone">Detecting nearest boutique...</span></span>
+      <span class="ticker-item"><span class="ticker-dot"></span> COMPLIMENTARY INSURED COURIER & IN-BOUTIQUE SIZING ON ALL TIMEPIECES</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> PRIVATE HOROLOGY CONSULTATIONS NOW OPEN AT CLIFTON FLAGSHIP & DUBAI MALL</span>
+    </div>
+  </div>
+
+  <!-- =========================================
+       EDITORIAL PAGE HEADER
+       ========================================= -->
+  <section class="locator-hero" id="store-locator">
+    <div class="locator-hero-inner">
+      <div>
+        <span class="hero-eyebrow">Global Salons & Authorised Boutiques</span>
+        <h1 class="hero-title">Find Your Nearest Boutique</h1>
+        <p class="hero-subtitle">
+          Experience our mechanical collections in person, arrange bespoke strap fittings, or schedule a private viewing with a certified horologist.
+        </p>
+      </div>
+      <div class="geo-action-group">
+        <button type="button" class="btn-luxury-dark" id="locateMeBtn">
+          <i class="bi bi-crosshair"></i> Use My Location
+        </button>
+        <button type="button" class="btn-luxury-gold" id="bookAppointmentTopBtn">
+          <i class="bi bi-calendar-check"></i> Private Viewing
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       STORE LOCATOR MAP & DIRECTORY
+       ========================================= -->
+  <main class="locator-container">
+    <div class="locator-grid">
+      <!-- Left Sidebar: Search, City Filter & Cards -->
+      <aside class="boutique-sidebar">
+        <div class="sidebar-controls">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="storeSearchInput" placeholder="Search city, mall, or boutique name..." />
+          </div>
+          <div class="city-pills" id="cityPills">
+            <button type="button" class="city-pill active" data-city="all">All Salons</button>
+            <button type="button" class="city-pill" data-city="Karachi">Karachi</button>
+            <button type="button" class="city-pill" data-city="Lahore">Lahore</button>
+            <button type="button" class="city-pill" data-city="Islamabad">Islamabad</button>
+            <button type="button" class="city-pill" data-city="Dubai">Dubai</button>
+          </div>
+        </div>
+
+        <div class="boutique-list" id="boutiqueListContainer">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </aside>
+
+      <!-- Right Side: Interactive Map & Selected Store Bar -->
+      <div class="map-wrapper">
+        <div id="boutiqueMap"></div>
+        <div class="selected-store-bar" id="selectedStoreBar">
+          <!-- Updated dynamically on boutique selection -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Private Appointment Strip -->
+    <section class="appointment-strip" id="concierge">
+      <div>
+        <h3>Bespoke Salon Appointment</h3>
+        <p>Reserve a dedicated suite for collection previews, certified watch servicing, or engraving consultations.</p>
+      </div>
+      <button type="button" class="btn-luxury-dark" id="openAppointmentModalBtn">
+        Schedule Salon Visit
+      </button>
+    </section>
+  </main>
+
+  <!-- =========================================
+       COMPACT CHARCOAL FOOTER
+       ========================================= -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">TIME ORA</div>
+        <p class="footer-desc">
+          Crafting timeless horological excellence with Swiss precision, sapphire architecture, and enduring heritage.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Boutiques</h4>
+        <ul class="footer-links">
+          <li><a href="#store-locator" onclick="focusStoreById(1)">Karachi — Clifton Flagship</a></li>
+          <li><a href="#store-locator" onclick="focusStoreById(2)">Lahore — MM Alam Salon</a></li>
+          <li><a href="#store-locator" onclick="focusStoreById(3)">Islamabad — F-7 Markaz</a></li>
+          <li><a href="#store-locator" onclick="focusStoreById(4)">Dubai — Fashion Avenue</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Client Care</h4>
+        <ul class="footer-links">
+          <li><a href="javascript:void(0)" id="footerLoginTrigger">Member Portal</a></li>
+          <li><a href="javascript:void(0)" id="footerCartTrigger">Order & Checkout</a></li>
+          <li><a href="#concierge">5-Year International Warranty</a></li>
+          <li><a href="#concierge">Authenticity Registry</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Private Dispatch</h4>
+        <p class="footer-desc">Receive invitations to limited-edition unveilings and trunk shows.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 TIME ORA Horology. All Rights Reserved.</span>
+      <span>Clifton Block 4, Karachi &bull; Geneva &bull; Dubai</span>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       MODAL 1: COMPLETE USER LOGIN & REGISTER FORM
+       ========================================= -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="loginModalTitle">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">TIME ORA Client Lounge</h3>
+        <button type="button" class="modal-close" data-close-modal="loginModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-banner" id="authAlertBanner"></div>
+
+        <!-- Tabs: Sign In / Create Account -->
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="signin">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <!-- Full Sign-In Form -->
+        <form id="signInForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="client@timeora.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+          </div>
+          <div class="form-row-inline">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" checked /> Keep me signed in
+            </label>
+            <a href="javascript:void(0)" id="forgotPassLink" style="text-decoration:underline;">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn-luxury-dark" style="width:100%;justify-content:center;">
+            Access Private Account
+          </button>
+        </form>
+
+        <!-- Full Registration Form -->
+        <form id="registerForm" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regFirstName">First Name</label>
+              <input type="text" id="regFirstName" class="form-control" placeholder="Aarish" required />
+            </div>
+            <div class="form-group">
+              <label for="regLastName">Last Name</label>
+              <input type="text" id="regLastName" class="form-control" placeholder="Khan" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="aarish@example.com" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regPhone">Mobile Number</label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="+92 300 1234567" required />
+            </div>
+            <div class="form-group">
+              <label for="regCity">Preferred Boutique City</label>
+              <select id="regCity" class="form-control">
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Dubai">Dubai</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Create Password</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 8 characters" minlength="6" required />
+          </div>
+          <button type="submit" class="btn-luxury-gold" style="width:100%;justify-content:center;">
+            Register Collector Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL 2: CART & COMPLETE ORDER CHECKOUT FORM
+       ========================================= -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="dialog" aria-labelledby="cartModalTitle">
+      <div class="modal-header">
+        <h3 id="cartModalTitle">Your Order & Checkout Details</h3>
+        <button type="button" class="modal-close" data-close-modal="cartModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-banner" id="orderSuccessBanner"></div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer"></div>
+
+        <!-- Order Price Breakdown -->
+        <div class="order-summary-box" id="orderSummaryBox">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Insured Armoured Courier</span>
+            <span>Complimentary</span>
+          </div>
+          <div class="summary-line total">
+            <span>Total Payable</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Complete Order & Delivery Form -->
+        <form id="checkoutOrderForm">
+          <h4 style="font-family:var(--font-serif);font-size:20px;margin-bottom:12px;border-bottom:1px solid var(--border-subtle);padding-bottom:6px;">
+            Client & Delivery Details
+          </h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderFullName">Recipient Full Name</label>
+              <input type="text" id="orderFullName" class="form-control" placeholder="Full Name" required />
+            </div>
+            <div class="form-group">
+              <label for="orderPhone">Contact Number</label>
+              <input type="tel" id="orderPhone" class="form-control" placeholder="+92 321 0000000" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderEmail">Email for Invoice</label>
+              <input type="email" id="orderEmail" class="form-control" placeholder="client@domain.com" required />
+            </div>
+            <div class="form-group">
+              <label for="orderFulfillment">Fulfillment Method</label>
+              <select id="orderFulfillment" class="form-control">
+                <option value="Insured Home Delivery">Insured Home Delivery</option>
+                <option value="Pickup — Clifton Flagship Karachi">Boutique Pickup — Clifton Karachi</option>
+                <option value="Pickup — MM Alam Salon Lahore">Boutique Pickup — MM Alam Lahore</option>
+                <option value="Pickup — F-7 Markaz Islamabad">Boutique Pickup — F-7 Islamabad</option>
+                <option value="Pickup — Dubai Mall Salon">Boutique Pickup — Dubai Mall</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderAddress">Delivery Street Address & City</label>
+            <input type="text" id="orderAddress" class="form-control" placeholder="House/Suite #, Street, Sector/Block, City" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderPayment">Payment Method</label>
+              <select id="orderPayment" class="form-control">
+                <option value="Credit / Debit Card (3D Secure)">Credit / Debit Card (3D Secure)</option>
+                <option value="Private Bank Wire Transfer">Private Bank Wire Transfer</option>
+                <option value="Cash on Insured Delivery">Cash on Insured Delivery</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="orderWristSize">Complimentary Bracelet Sizing</label>
+              <select id="orderWristSize" class="form-control">
+                <option value="Standard Factory Links">Standard Factory Links</option>
+                <option value="16.5 cm (6.5 in)">16.5 cm (6.5 in)</option>
+                <option value="18.0 cm (7.1 in)">18.0 cm (7.1 in)</option>
+                <option value="19.5 cm (7.7 in)">19.5 cm (7.7 in)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNotes">Gift Engraving or Delivery Note (Optional)</label>
+            <input type="text" id="orderNotes" class="form-control" placeholder="e.g., Caseback initials or preferred delivery window" />
+          </div>
+
+          <button type="submit" class="btn-luxury-gold" style="width:100%;justify-content:center;">
+            Confirm & Place Horology Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL 3: SALON APPOINTMENT BOOKING
+       ========================================= -->
+  <div class="modal-backdrop" id="appointmentModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-labelledby="apptModalTitle">
+      <div class="modal-header">
+        <h3 id="apptModalTitle">Book a Private Salon Viewing</h3>
+        <button type="button" class="modal-close" data-close-modal="appointmentModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-banner" id="apptSuccessBanner"></div>
+        <form id="appointmentForm">
+          <div class="form-group">
+            <label for="apptBoutique">Select Boutique</label>
+            <select id="apptBoutique" class="form-control">
+              <option value="Clifton Flagship Salon — Karachi">Clifton Flagship Salon — Karachi</option>
+              <option value="MM Alam Road Boutique — Lahore">MM Alam Road Boutique — Lahore</option>
+              <option value="F-7 Markaz Gallery — Islamabad">F-7 Markaz Gallery — Islamabad</option>
+              <option value="Fashion Avenue Salon — Dubai Mall">Fashion Avenue Salon — Dubai Mall</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="apptDate">Preferred Date</label>
+              <input type="date" id="apptDate" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="apptTime">Preferred Time</label>
+              <select id="apptTime" class="form-control">
+                <option>11:30 AM</option>
+                <option>02:00 PM</option>
+                <option>04:30 PM</option>
+                <option>07:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="apptClientName">Your Name</label>
+            <input type="text" id="apptClientName" class="form-control" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="apptClientPhone">Phone / WhatsApp</label>
+            <input type="tel" id="apptClientPhone" class="form-control" placeholder="+92 300 0000000" required />
+          </div>
+          <button type="submit" class="btn-luxury-dark" style="width:100%;justify-content:center;">
+            Confirm Salon Reservation
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    /* =========================================
+       0. MOBILE NAVBAR TOGGLE
+       ========================================= */
+    (function initMobileNavToggle() {
+      const toggleBtn = document.getElementById("navToggleBtn");
+      const toggleIcon = document.getElementById("navToggleIcon");
+      const navLinks = document.getElementById("navLinks");
+
+      if (!toggleBtn || !navLinks) return;
+
+      function setMenuOpen(isOpen) {
+        navLinks.classList.toggle("open", isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        if (toggleIcon) {
+          toggleIcon.className = isOpen ? "bi bi-x-lg" : "bi bi-list";
+        }
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        setMenuOpen(!navLinks.classList.contains("open"));
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) {
+          setMenuOpen(false);
+        }
+      });
+    })();
+
+    /* =========================================
+       1. BOUTIQUE LOCATIONS DATA
+       ========================================= */
+    const BOUTIQUES = [
+      {
+        id: 1,
+        name: "Clifton Flagship Salon",
+        city: "Karachi",
+        type: "Flagship & Service Atelier",
+        address: "Plot 14-C, Block 4, Clifton, Karachi 75600",
+        hours: "Mon – Sun: 11:00 AM – 10:00 PM",
+        phone: "+92 (21) 3583-9010",
+        lat: 24.8138,
+        lng: 67.0300,
+        image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 2,
+        name: "MM Alam Road Boutique",
+        city: "Lahore",
+        type: "Authorised Salon",
+        address: "42-B II, M.M. Alam Road, Gulberg III, Lahore",
+        hours: "Mon – Sun: 11:30 AM – 10:00 PM",
+        phone: "+92 (42) 3575-4412",
+        lat: 31.5102,
+        lng: 74.3441,
+        image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 3,
+        name: "F-7 Markaz Gallery",
+        city: "Islamabad",
+        type: "Private Lounge",
+        address: "Suite 8, Jinnah Super Market, F-7 Markaz, Islamabad",
+        hours: "Mon – Sat: 11:00 AM – 09:30 PM",
+        phone: "+92 (51) 265-8820",
+        lat: 33.7215,
+        lng: 73.0572,
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 4,
+        name: "Fashion Avenue Salon",
+        city: "Dubai",
+        type: "International Flagship",
+        address: "Level 1, Fashion Avenue, The Dubai Mall, Dubai",
+        hours: "Mon – Sun: 10:00 AM – 11:00 PM",
+        phone: "+971 4 325 8900",
+        lat: 25.1972,
+        lng: 55.2796,
+        image: "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=300&q=80"
+      }
+    ];
+
+    let activeStoreId = 1;
+    let activeCityFilter = "all";
+    let userCoords = null;
+    let mapInstance = null;
+    let mapMarkers = {};
+
+    /* =========================================
+       2. LIVE DATE, TIME & LOCATION TICKER
+       ========================================= */
+    function updateTickerClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const formatted = `${dateStr} | ${timeStr}`;
+      document.getElementById('liveDateTime').textContent = formatted;
+      document.getElementById('liveDateTimeClone').textContent = formatted;
+    }
+
+    setInterval(updateTickerClock, 1000);
+    updateTickerClock();
+
+    function setTickerLocationText(text) {
+      document.getElementById('liveLocationText').textContent = text;
+      document.getElementById('liveLocationTextClone').textContent = text;
+    }
+
+    /* =========================================
+       3. HAVERSINE DISTANCE CALCULATION
+       ========================================= */
+    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    /* =========================================
+       4. LEAFLET MAP & STORE LIST RENDERING
+       ========================================= */
+    function initBoutiqueMap() {
+      const initialStore = BOUTIQUES[0];
+      mapInstance = L.map('boutiqueMap').setView([initialStore.lat, initialStore.lng], 13);
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 19
+      }).addTo(mapInstance);
+
+      const goldPinIcon = L.divIcon({
+        className: 'custom-gold-pin',
+        html: `<div style="width:24px;height:24px;background:#252525;border:3px solid #C6A45C;border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,0.35);"></div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+
+      BOUTIQUES.forEach(store => {
+        const marker = L.marker([store.lat, store.lng], { icon: goldPinIcon })
+          .addTo(mapInstance)
+          .bindPopup(`
+            <div style="font-family:Montserrat,sans-serif;padding:4px;">
+              <strong style="font-family:'Cormorant Garamond',serif;font-size:16px;color:#252525;">${store.name}</strong><br/>
+              <span style="font-size:11.5px;color:#555;">${store.address}</span><br/>
+              <span style="font-size:11px;color:#252525;font-weight:600;">${store.hours}</span>
+            </div>
+          `);
+
+        marker.on('click', () => {
+          selectBoutique(store.id, false);
+        });
+
+        mapMarkers[store.id] = marker;
+      });
+
+      renderBoutiques();
+      updateSelectedStoreBar(initialStore);
+      setTickerLocationText(`FLAGSHIP SALON: ${initialStore.name.toUpperCase()}, ${initialStore.city.toUpperCase()}`);
+    }
+
+    function renderBoutiques() {
+      const searchQuery = document.getElementById('storeSearchInput').value.trim().toLowerCase();
+      const container = document.getElementById('boutiqueListContainer');
+
+      let enriched = BOUTIQUES.map(store => {
+        let distance = null;
+        if (userCoords) {
+          distance = calculateDistanceKm(userCoords.lat, userCoords.lng, store.lat, store.lng);
+        }
+        return { ...store, distance };
+      });
+
+      if (userCoords) {
+        enriched.sort((a, b) => a.distance - b.distance);
+      }
+
+      const filtered = enriched.filter(store => {
+        const matchesCity = activeCityFilter === 'all' || store.city === activeCityFilter;
+        const matchesSearch =
+          store.name.toLowerCase().includes(searchQuery) ||
+          store.city.toLowerCase().includes(searchQuery) ||
+          store.address.toLowerCase().includes(searchQuery);
+        return matchesCity && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:24px;">No boutiques match your search criteria.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(store => {
+          const isSelected = store.id === activeStoreId;
+          const distLabel = store.distance !== null
+            ? `${store.distance.toFixed(1)} km away`
+            : store.city;
+
+          return `
+            <div class="boutique-card ${isSelected ? 'active' : ''}" onclick="selectBoutique(${store.id}, true)">
+              <div class="boutique-header">
+                <h3 class="boutique-title">${store.name}</h3>
+                <span class="boutique-badge">${store.type}</span>
+              </div>
+              <div class="boutique-meta">
+                <i class="bi bi-geo-alt"></i>
+                <span>${store.address}</span>
+              </div>
+              <div class="boutique-meta">
+                <i class="bi bi-clock"></i>
+                <span>${store.hours}</span>
+              </div>
+              <div class="boutique-footer">
+                <span class="distance-tag"><i class="bi bi-compass"></i> ${distLabel}</span>
+                <a href="javascript:void(0)" class="book-visit-link" onclick="event.stopPropagation(); openBookingForStore('${store.name} — ${store.city}')">
+                  Book Appointment
+                </a>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function selectBoutique(storeId, flyToMap = true) {
+      activeStoreId = storeId;
+      const store = BOUTIQUES.find(s => s.id === storeId);
+      if (!store) return;
+
+      renderBoutiques();
+      updateSelectedStoreBar(store);
+
+      if (mapInstance && flyToMap) {
+        mapInstance.flyTo([store.lat, store.lng], 15, { duration: 1.1 });
+      }
+      if (mapMarkers[storeId]) {
+        mapMarkers[storeId].openPopup();
+      }
+    }
+
+    window.focusStoreById = function (id) {
+      activeCityFilter = 'all';
+      document.querySelectorAll('.city-pill').forEach(p => p.classList.toggle('active', p.dataset.city === 'all'));
+      selectBoutique(id, true);
+    };
+
+    function updateSelectedStoreBar(store) {
+      const bar = document.getElementById('selectedStoreBar');
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${store.lat},${store.lng}`;
+      bar.innerHTML = `
+        <div class="store-preview-info">
+          <img src="${store.image}" alt="${store.name}" class="store-thumb" />
+          <div>
+            <h4>${store.name} (${store.city})</h4>
+            <p>${store.address} &bull; ${store.phone}</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="${gmapsUrl}" target="_blank" rel="noopener" class="btn-luxury-dark" style="padding:9px 18px;font-size:11px;">
+            <i class="bi bi-sign-turn-right"></i> Get Directions
+          </a>
+          <button type="button" class="btn-luxury-gold" style="padding:9px 18px;font-size:11px;" onclick="openBookingForStore('${store.name} — ${store.city}')">
+            Reserve Viewing
+          </button>
+        </div>
+      `;
+    }
+
+    /* Geolocation Handler */
+    document.getElementById('locateMeBtn').addEventListener('click', () => {
+      const btn = document.getElementById('locateMeBtn');
+      btn.innerHTML = `<i class="bi bi-hourglass-split"></i> Locating...`;
+
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser.');
+        btn.innerHTML = `<i class="bi bi-crosshair"></i> Use My Location`;
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+
+          // Find closest boutique
+          let closest = BOUTIQUES[0];
+          let minDist = Infinity;
+          BOUTIQUES.forEach(s => {
+            const d = calculateDistanceKm(userCoords.lat, userCoords.lng, s.lat, s.lng);
+            if (d < minDist) {
+              minDist = d;
+              closest = s;
+            }
+          });
+
+          setTickerLocationText(`NEAREST SALON: ${closest.name.toUpperCase()} (${minDist.toFixed(1)} KM FROM YOUR LOCATION)`);
+          selectBoutique(closest.id, true);
+          btn.innerHTML = `<i class="bi bi-check2-circle"></i> Nearest Salon Found`;
+        },
+        () => {
+          // Graceful fallback if permission denied
+          userCoords = { lat: 24.8607, lng: 67.0011 };
+          setTickerLocationText(`SHOWING BOUTIQUES NEAR KARACHI — CLIFTON FLAGSHIP SALON`);
+          selectBoutique(1, true);
+          btn.innerHTML = `<i class="bi bi-crosshair"></i> Use My Location`;
+        }
+      );
+    });
+
+    /* Search & City Pills Events */
+    document.getElementById('storeSearchInput').addEventListener('input', renderBoutiques);
+
+    document.querySelectorAll('.city-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCityFilter = pill.dataset.city;
+        renderBoutiques();
+
+        const firstMatch = BOUTIQUES.find(s => activeCityFilter === 'all' || s.city === activeCityFilter);
+        if (firstMatch) {
+          selectBoutique(firstMatch.id, true);
+        }
+      });
+    });
+
+    /* =========================================
+       5. MODAL UTILITIES
+       ========================================= */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    /* =========================================
+       6. USER LOGIN & REGISTRATION FORM LOGIC
+       ========================================= */
+    document.getElementById('openLoginBtn').addEventListener('click', () => openModal('loginModal'));
+    document.getElementById('footerLoginTrigger').addEventListener('click', () => openModal('loginModal'));
+
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const mode = tab.dataset.authTab;
+        document.getElementById('signInForm').style.display = mode === 'signin' ? 'block' : 'none';
+        document.getElementById('registerForm').style.display = mode === 'register' ? 'block' : 'none';
+        document.getElementById('authAlertBanner').style.display = 'none';
+      });
+    });
+
+    document.getElementById('signInForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const displayName = email.split('@')[0];
+      document.getElementById('navUserLabel').textContent = displayName;
+      document.getElementById('orderEmail').value = email;
+
+      const banner = document.getElementById('authAlertBanner');
+      banner.style.display = 'block';
+      banner.textContent = `Welcome back, ${displayName}. Your TIME ORA Collector Profile is now active.`;
+
+      setTimeout(() => closeModal('loginModal'), 1100);
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const firstName = document.getElementById('regFirstName').value.trim();
+      const lastName = document.getElementById('regLastName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+
+      document.getElementById('navUserLabel').textContent = firstName;
+      document.getElementById('orderFullName').value = `${firstName} ${lastName}`;
+      document.getElementById('orderEmail').value = email;
+      document.getElementById('orderPhone').value = phone;
+
+      const banner = document.getElementById('authAlertBanner');
+      banner.style.display = 'block';
+      banner.textContent = `Account created for ${firstName} ${lastName}. You are now signed in.`;
+
+      setTimeout(() => closeModal('loginModal'), 1200);
+    });
+
+    document.getElementById('forgotPassLink').addEventListener('click', () => {
+      const banner = document.getElementById('authAlertBanner');
+      banner.style.display = 'block';
+      banner.textContent = 'Enter your registered email above and our concierge will send a password reset link.';
+    });
+
+    /* =========================================
+       7. CART & COMPLETE ORDER CHECKOUT LOGIC
+       ========================================= */
+    let cartItems = [
+      {
+        id: 'TO-101',
+        name: 'Sovereign Chronograph Rose-Gold',
+        ref: 'Ref. TO-8824-RG',
+        price: 4850,
+        qty: 1,
+        image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=160&q=80'
+      },
+      {
+        id: 'TO-204',
+        name: 'Aurelia Automatic Ivory Dial',
+        ref: 'Ref. TO-4109-IV',
+        price: 3400,
+        qty: 1,
+        image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=160&q=80'
+      }
+    ];
+
+    function renderCartModal() {
+      const container = document.getElementById('cartItemsContainer');
+      const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalQty;
+
+      if (cartItems.length === 0) {
+        container.innerHTML = `<p style="text-align:center;padding:20px;color:var(--text-muted);">Your order bag is currently empty.</p>`;
+        document.getElementById('cartSubtotal').textContent = '$0.00';
+        document.getElementById('cartTotal').textContent = '$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cartItems
+        .map((item, idx) => {
+          const lineTotal = item.price * item.qty;
+          subtotal += lineTotal;
+          return `
+            <div class="cart-item-row">
+              <div class="cart-item-left">
+                <img src="${item.image}" alt="${item.name}" />
+                <div>
+                  <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;">${item.name}</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);">${item.ref} &bull; $${item.price.toLocaleString()}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="qty-controls">
+                  <button type="button" onclick="updateCartQty(${idx}, -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" onclick="updateCartQty(${idx}, 1)">+</button>
+                </div>
+                <strong style="min-width:76px;text-align:right;">$${lineTotal.toLocaleString()}</strong>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('cartSubtotal').textContent = `$${subtotal.toLocaleString()}.00`;
+      document.getElementById('cartTotal').textContent = `$${subtotal.toLocaleString()}.00`;
+    }
+
+    window.updateCartQty = function (index, delta) {
+      cartItems[index].qty += delta;
+      if (cartItems[index].qty <= 0) {
+        cartItems.splice(index, 1);
+      }
+      renderCartModal();
+    };
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      renderCartModal();
+      openModal('cartModal');
+    });
+
+    document.getElementById('footerCartTrigger').addEventListener('click', () => {
+      renderCartModal();
+      openModal('cartModal');
+    });
+
+    document.getElementById('checkoutOrderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (cartItems.length === 0) {
+        alert('Please add a timepiece before placing an order.');
+        return;
+      }
+
+      const recipient = document.getElementById('orderFullName').value.trim();
+      const fulfillment = document.getElementById('orderFulfillment').value;
+      const orderRef = 'TO-' + Math.floor(100000 + Math.random() * 900000);
+
+      const banner = document.getElementById('orderSuccessBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `
+        <strong>Order Confirmed (${orderRef})</strong><br/>
+        Thank you, ${recipient}. Your timepiece order via <em>${fulfillment}</em> has been registered and an official invoice has been dispatched.
+      `;
+
+      cartItems = [];
+      renderCartModal();
+    });
+
+    /* =========================================
+       8. SALON APPOINTMENT MODAL & NEWSLETTER
+       ========================================= */
+    window.openBookingForStore = function (storeLabel) {
+      const select = document.getElementById('apptBoutique');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.includes(storeLabel.split('—')[0].trim())) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('apptSuccessBanner').style.display = 'none';
+      openModal('appointmentModal');
+    };
+
+    document.getElementById('bookAppointmentTopBtn').addEventListener('click', () => openModal('appointmentModal'));
+    document.getElementById('openAppointmentModalBtn').addEventListener('click', () => openModal('appointmentModal'));
+
+    document.getElementById('appointmentForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const salon = document.getElementById('apptBoutique').value;
+      const date = document.getElementById('apptDate').value;
+      const time = document.getElementById('apptTime').value;
+
+      const banner = document.getElementById('apptSuccessBanner');
+      banner.style.display = 'block';
+      banner.textContent = `Private viewing confirmed at ${salon} on ${date} at ${time}.`;
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.reset();
+      alert('Thank you for subscribing to the TIME ORA Private Dispatch.');
+    });
+
+    /* Initialize Map on Load */
+    window.addEventListener('DOMContentLoaded', () => {
+      initBoutiqueMap();
+      renderCartModal();
+    });
+  </script>
+</body>
+</html>
